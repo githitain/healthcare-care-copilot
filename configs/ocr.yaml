@@ -1,0 +1,8 @@
+engine: auto
+tesseract_langs: eng
+min_text_chars_for_success: 20
+image_extensions:
+  - .png
+  - .jpg
+  - .jpeg
+  - .webp

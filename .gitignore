@@ -1,0 +1,59 @@
+# Python bytecode and packaging output
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+wheelhouse/
+
+# Virtual environments and local tooling
+.venv/
+venv/
+env/
+.tox/
+.nox/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local application data, uploads, indexes, and generated proposals
+data/processed/
+data/indices/
+data/raw/
+models/hf/hf_cache/
+*.db
+*.sqlite
+*.sqlite3
+*.pkl
+*.pickle
+*.npy
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+*~
+
+# IDE and operating system files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

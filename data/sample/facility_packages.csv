@@ -1,0 +1,6 @@
+facility_id,procedure_category,package_min_inr,package_max_inr,tariff_version
+FAC-001,ortho_knee,12000,45000,2025-11
+FAC-001,imaging_mri,3500,8000,2025-11
+FAC-002,ortho_knee,8000,25000,2025-11
+FAC-003,cardio_eval,15000,60000,2025-11
+FAC-003,oncology_daycare,20000,80000,2025-11

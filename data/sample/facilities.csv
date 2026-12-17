@@ -1,0 +1,4 @@
+facility_id,name,facility_type,capabilities,lat,lon,tariff_tier
+FAC-001,City Bone & Joint Hospital,hospital,"ot,mri,ortho_package,xray",18.5910,73.7380,standard
+FAC-002,Green Valley Clinic,clinic,"xray,opd",18.5830,73.7480,economy
+FAC-003,Heart Care Institute,hospital,"ot,icu,cardio_package,echo",18.5510,73.9010,premium

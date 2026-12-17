@@ -1,0 +1,148 @@
+# Full stack: infra + API + UI (all data services in containers).
+# Local app against containerized infra only:
+#   docker compose up -d postgres redis ollama
+#   cp .env.local.example .env && uvicorn healthcare_care_copilot.main:app --reload
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: care-copilot-postgres
+    environment:
+      POSTGRES_USER: copilot
+      POSTGRES_PASSWORD: copilot
+      POSTGRES_DB: care_copilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U copilot -d care_copilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: care-copilot-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: care-copilot-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    container_name: care-copilot-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+
+  api:
+    build: .
+    container_name: care-copilot-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.docker
+    environment:
+      DATA_DIR: /app/data/sample
+      DATABASE_URL: postgresql+psycopg://copilot:copilot@postgres:5432/care_copilot
+      REDIS_URL: redis://redis:6379/0
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: llama3.2:latest
+      OLLAMA_TIMEOUT: "600"
+      HF_HOME: /app/models/hf/hf_cache
+      S3_ENDPOINT: http://minio:9000
+      S3_ACCESS_KEY: minioadmin
+      S3_SECRET_KEY: minioadmin
+      USE_ASYNC_DOCUMENTS: "true"
+    volumes:
+      - ./data:/app/data
+      - ./configs:/app/configs
+      - ./models/hf:/app/models/hf
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_started
+      ollama:
+        condition: service_started
+    command: uvicorn healthcare_care_copilot.main:app --host 0.0.0.0 --port 8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  ui:
+    build: .
+    container_name: care-copilot-ui
+    ports:
+      - "8501:8501"
+    environment:
+      API_BASE_URL: http://api:8000
+    volumes:
+      - ./ui:/app/ui
+    depends_on:
+      api:
+        condition: service_healthy
+    command: streamlit run ui/streamlit/app.py --server.address 0.0.0.0 --server.port 8501
+
+  celery-worker:
+    build: .
+    container_name: care-copilot-worker
+    env_file:
+      - .env.docker
+    environment:
+      DATA_DIR: /app/data/sample
+      DATABASE_URL: postgresql+psycopg://copilot:copilot@postgres:5432/care_copilot
+      REDIS_URL: redis://redis:6379/0
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: llama3.2:latest
+      OLLAMA_TIMEOUT: "600"
+      HF_HOME: /app/models/hf/hf_cache
+      S3_ENDPOINT: http://minio:9000
+      S3_ACCESS_KEY: minioadmin
+      S3_SECRET_KEY: minioadmin
+      USE_ASYNC_DOCUMENTS: "true"
+    volumes:
+      - ./data:/app/data
+      - ./configs:/app/configs
+      - ./models/hf:/app/models/hf
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_started
+      ollama:
+        condition: service_started
+    command: celery -A healthcare_care_copilot.workers.tasks:celery worker -Q documents -l info
+
+volumes:
+  postgres_data:
+  redis_data:
+  ollama_data:
+  minio_data:

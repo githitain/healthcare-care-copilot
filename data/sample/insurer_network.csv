@@ -1,0 +1,6 @@
+insurer_code,provider_id,facility_id,plan_tier,cashless
+STAR,PRV-001,FAC-001,gold,true
+STAR,PRV-002,FAC-001,gold,true
+STAR,PRV-006,FAC-002,gold,true
+STAR,PRV-004,FAC-002,silver,true
+ICICI,PRV-003,FAC-003,gold,true

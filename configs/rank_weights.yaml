@@ -1,0 +1,18 @@
+balanced:
+  w_fit: 0.25
+  w_cross: 0.25
+  w_dist: 0.25
+  w_price: 0.15
+  w_net: 0.10
+cheapest:
+  w_fit: 0.15
+  w_cross: 0.15
+  w_dist: 0.15
+  w_price: 0.45
+  w_net: 0.10
+nearest:
+  w_fit: 0.15
+  w_cross: 0.15
+  w_dist: 0.45
+  w_price: 0.15
+  w_net: 0.10

@@ -1,0 +1,49 @@
+-e ".[ml,agents,ui,db,pdf,dev]"
+# --- Web framework ---
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+pydantic==2.9.2
+pydantic-settings==2.5.2
+python-multipart==0.0.12
+
+# --- Database ---
+sqlalchemy==2.0.35
+psycopg[binary]==3.2.3
+alembic==1.13.3
+
+# --- Cache / Queue ---
+redis==5.1.1
+celery==5.4.0
+
+# --- HTTP client ---
+httpx==0.27.2
+
+# --- UI ---
+streamlit==1.39.0
+
+# --- LLM / LangChain ---
+langchain==0.3.7
+langchain-core==0.3.15
+langchain-community==0.3.5
+langchain-ollama==0.2.0
+ollama==0.3.3
+
+# --- File storage (MinIO / S3) ---
+minio==7.2.8
+# ya boto3==1.35.0 (agar S3 SDK use ho raha hai)
+
+# --- OCR / PDF ---
+pytesseract==0.3.13
+pdf2image==1.17.0
+pymupdf==1.24.11
+Pillow==10.4.0
+
+# --- Data processing ---
+pandas==2.2.3
+numpy==1.26.4
+pyyaml==6.0.2
+
+# --- Utils ---
+python-dotenv==1.0.1
+python-json-logger==2.0.7
+tenacity==8.5.0

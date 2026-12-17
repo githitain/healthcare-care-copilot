@@ -1,0 +1,7 @@
+provider_id,full_name,specialty_primary,specialties,bio_text,languages,facility_ids,lat,lon,active
+PRV-001,Dr. Amit Sharma,Orthopedics,"Orthopedics,Sports Medicine","Sports orthopedist knee shoulder arthroscopy","en,hi","FAC-001,FAC-002",18.5921,73.7378,true
+PRV-002,Dr. Priya Kulkarni,Orthopedics,"Orthopedics","Joint replacement and trauma care","en,mr","FAC-001",18.6050,73.7200,true
+PRV-003,Dr. Rahul Deshmukh,Cardiology,"Cardiology","Hypertension heart failure clinic","en","FAC-003",18.5500,73.9000,true
+PRV-004,Dr. Sneha Patil,Dermatology,"Dermatology","Skin allergy and cosmetic dermatology","en,hi","FAC-002",18.5800,73.7500,true
+PRV-005,Dr. Vikram Singh,ENT,"ENT","Pediatric and adult ENT","en,hi","FAC-001",18.5900,73.7400,true
+PRV-006,Dr. Meera Joshi,General Medicine,"General Medicine","Primary care chronic disease","en,mar","FAC-002",18.5850,73.7450,true

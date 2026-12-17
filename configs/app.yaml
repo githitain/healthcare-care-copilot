@@ -1,0 +1,4 @@
+default_max_radius_km: 25
+default_preference: balanced
+strict_mode_default: true
+data_snapshot_id: sample-v1

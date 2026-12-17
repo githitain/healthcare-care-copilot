@@ -1,0 +1,3 @@
+field_confidence_threshold: 0.65
+overall_confidence_threshold: 0.55
+require_review_status: needs_review

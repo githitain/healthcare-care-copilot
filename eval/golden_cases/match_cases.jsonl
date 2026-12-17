@@ -1,0 +1,1 @@
+{"case_id": "GC-001", "input": {"complaint_text": "Knee pain sports injury", "pincode": "411057", "max_radius_km": 15, "budget_consult_max_inr": 800}, "expect": {"specialty": "Orthopedics", "max_fee_inr": 800, "max_distance_km": 15}}
